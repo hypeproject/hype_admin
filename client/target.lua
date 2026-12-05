@@ -2,7 +2,7 @@
 
 CreateThread(function()
     if not GetResourceState('ox_target'):find('start') then return end
-    if Config.usePermission and not lib.callback.await('hype_admin:isAllowed', 100, true) then return end
+    if not lib.callback.await('hype_admin:isAllowed', 100, true) then return end
 
     exports.ox_target:addGlobalObject({
         {

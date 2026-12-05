@@ -11,12 +11,10 @@ author 'Hype'
 
 shared_scripts {
     '@ox_lib/init.lua',
-    'config.lua'
+    'shared/init.lua'
 }
 
 server_script 'server/version.lua'
-
-shared_script 'shared/init.lua'
 
 client_scripts {
     'client/main.lua',
@@ -43,7 +41,12 @@ server_scripts {
 
 ui_page 'web/build/index.html'
 
+-- The server config module is absent from every block on purpose. A client
+-- only downloads what the manifest declares, and that is what keeps the ranks,
+-- ACE names and watchdog thresholds off every player's machine.
 files {
+    'config/shared.lua',
+    'config/client.lua',
     'web/build/index.html',
     'web/build/**/*',
     'locales/*.json'

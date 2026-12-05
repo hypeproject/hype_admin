@@ -7,6 +7,9 @@ if not GetResourceState('ox_lib'):find('start') then
     if not lib or not cache then return end
 end
 
+-- Required below the guard above, because ox_lib is what installs `require`.
+local config = require 'config.shared'
+
 if not LoadResourceFile(cache.resource, 'web/build/index.html') then
     local err = '^4[hype_admin] ^1Unable to load UI. Run pnpm build in the web folder.^0'
     Shared.isUiLoaded = false
@@ -14,7 +17,6 @@ if not LoadResourceFile(cache.resource, 'web/build/index.html') then
 else
     Shared.isUiLoaded = true
 end
-
 
 if GetResourceState('ox_inventory'):find('start') then
     Shared.ox_inventory = true
@@ -25,7 +27,7 @@ end
 -- share it between the Lua scripts and the NUI.
 local localeData do
     local data = json.decode(LoadResourceFile(cache.resource, 'locales/en.json') or '{}')
-    local lang = Config.language or 'en'
+    local lang = config.language or 'en'
 
     if lang ~= 'en' then
         local file = LoadResourceFile(cache.resource, ('locales/%s.json'):format(lang))

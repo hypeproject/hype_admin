@@ -1,5 +1,7 @@
 -- Vehicles tab: vehicle spawning & quick actions
 
+local config = require 'config.client'
+
 local function spawnVehicle(model, coords)
     if type(model) == 'string' then model = joaat(model) end
 
@@ -22,8 +24,8 @@ local function spawnVehicle(model, coords)
     SetVehRadioStation(vehicle, 'OFF')
     SetVehicleDirtLevel(vehicle, 0.0)
 
-    if Config.customVehiclePlate and Config.customVehiclePlate ~= '' then
-        SetVehicleNumberPlateText(vehicle, Config.customVehiclePlate)
+    if config.customVehiclePlate and config.customVehiclePlate ~= '' then
+        SetVehicleNumberPlateText(vehicle, config.customVehiclePlate)
     end
 
     cache.vehicle = vehicle
@@ -43,7 +45,7 @@ end)
 
 RegisterNUICallback('hype_admin:spawnFavoriteVehicle', function(_, cb)
     cb(1)
-    spawnVehicle(Config.favoriteVehicle)
+    spawnVehicle(config.favoriteVehicle)
 end)
 
 RegisterNUICallback('hype_admin:deleteVehicle', function(_, cb)

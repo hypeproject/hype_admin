@@ -2,7 +2,9 @@
 -- Instead of registering FiveM keybinds (RegisterKeyMapping) that can only be
 -- rebound from the pause menu, hype_admin detects raw key presses itself. This
 -- lets players rebind and reset every key at runtime from the "Settings" tab of
--- the NUI. Defaults live in config.lua, overrides are persisted through KVP.
+-- the NUI. Defaults live in config/client.lua, overrides are persisted through KVP.
+
+local config = require 'config.client'
 
 local KVP_KEY <const> = 'hype_admin:keybinds'
 
@@ -117,7 +119,7 @@ local function isComboPressed(parsed)
 end
 
 local function hasPermission()
-    return not Config.usePermission or lib.callback.await('hype_admin:isAllowed', 100, true)
+    return lib.callback.await('hype_admin:isAllowed', 100, true)
 end
 
 -------------------------------------------------------------------------------
@@ -225,11 +227,12 @@ end
 
 -- Ordered list of bindable actions. Order is preserved in the Settings tab.
 -- `required` actions cannot be left unbound (e.g. opening the menu).
+-- `name` is also the key its default is read from in `config.keybinds`.
 local ACTIONS = {
-    { name = 'openMenu', default = Config.openMenuKey, onPressed = openMenuAction, required = true },
-    { name = 'toggleNoclip', default = Config.toggleNoclipKey, onPressed = toggleNoclipAction },
-    { name = 'teleportMarker', default = Config.teleportMarkerKey, onPressed = teleportMarkerAction },
-    { name = 'goback', default = Config.gobackKey, onPressed = gobackAction },
+    { name = 'openMenu', onPressed = openMenuAction, required = true },
+    { name = 'toggleNoclip', onPressed = toggleNoclipAction },
+    { name = 'teleportMarker', onPressed = teleportMarkerAction },
+    { name = 'goback', onPressed = gobackAction },
 }
 
 -------------------------------------------------------------------------------
@@ -251,7 +254,7 @@ for _, action in ipairs(ACTIONS) do
 
     -- Resolve the default combo. A required action must always stay bound, so
     -- fall back to F3 if its configured default is empty/invalid.
-    action.defaultCombo = normalizeCombo(action.default)
+    action.defaultCombo = normalizeCombo(config.keybinds[action.name])
     if action.required and not action.defaultCombo then
         action.defaultCombo = 'F3'
     end
