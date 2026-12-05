@@ -2,6 +2,7 @@ Perm = {}
 
 local Permissions = require 'shared.permissions'
 local ConfigCheck = require 'server.configcheck'
+local Bridge = require 'server.bridge'
 local config = require 'config.server'
 
 local DENIED = Permissions.merge({}, {})
@@ -144,7 +145,7 @@ lib.callback.register('hype_admin:session:get', function(source)
         },
         permissions = renderableNodes(grant),
         limits = { banMaxDuration = grant.limits.banMaxDuration },
-        capabilities = {},
+        capabilities = Bridge.capabilities(),
         counts = { openReports = 0, watchdogUnread = 0 }
     }
 end)

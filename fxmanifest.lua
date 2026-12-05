@@ -33,10 +33,13 @@ client_scripts {
     'client/modules/world.lua',
 }
 
--- shared/permissions.lua and server/configcheck.lua are reached with `require`
--- and so are absent here. A file listed as a script and also required runs twice.
+-- shared/permissions.lua, server/configcheck.lua and everything under
+-- server/bridge/ are reached with `require` and so are absent here. A file
+-- listed as a script and also required runs twice.
 server_scripts {
+    '@oxmysql/lib/MySQL.lua',
     'server/version.lua',
+    'server/db.lua',
     'server/permission.lua',
     'server/main.lua'
 }
@@ -58,5 +61,6 @@ files {
 dependencies {
     '/server:5104',
     '/onesync',
-    'ox_lib'
+    'ox_lib',
+    'oxmysql'
 }
