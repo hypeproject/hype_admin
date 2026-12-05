@@ -52,7 +52,7 @@ const EntityGrid: React.FC<EntityGridProps> = ({ items, getImageUrl, primaryLabe
             {items.map((item) => (
               <UnstyledButton
                 key={item.name}
-                className='dolu-grid-card'
+                className='hype-grid-card'
                 data-selected={selected?.name === item.name || undefined}
                 onClick={() => setSelected(item)}
                 onDoubleClick={() => onPrimary(item)}

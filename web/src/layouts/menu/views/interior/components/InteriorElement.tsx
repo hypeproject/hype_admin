@@ -68,7 +68,7 @@ const InteriorElement: React.FC = memo(() => {
 
             <UnstyledButton
               onClick={() => setShowDetails((v) => !v)}
-              className='dolu-hover-row'
+              className='hype-hover-row'
               style={{
                 width: '100%',
                 borderRadius: 'var(--mantine-radius-sm)',

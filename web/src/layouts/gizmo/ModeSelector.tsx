@@ -96,9 +96,9 @@ export const ModeSelector = React.memo(({ onChangeSpace, onChangeMode, space, mo
 
   return (
     <>
-      <Box className='dolu-gizmo-selector'>
+      <Box className='hype-gizmo-selector'>
         <Tooltip label='Transformation orientation (Shortcut: Q)'>
-          <Button variant="filled" color="dark.7" radius="sm" className='dolu-gizmo-active' onClick={onChangeSpace}>
+          <Button variant="filled" color="dark.7" radius="sm" className='hype-gizmo-active' onClick={onChangeSpace}>
             {space === 'local' ? <TbGizmo fontSize={'1.5rem'} /> : <BiWorld fontSize={'1.5rem'} />}
           </Button>
         </Tooltip>
@@ -106,7 +106,7 @@ export const ModeSelector = React.memo(({ onChangeSpace, onChangeMode, space, mo
         <Button.Group>
           <Tooltip label='Translate mode (Shortcut: W)'>
             <Indicator label={<LuMagnet fontSize={'0.8rem'} />} size={0} position="top-start" offset={10} disabled={translateSnap === undefined || translateSnap < 0.0176}>
-              <Button variant="filled" color="dark.7" radius="sm" className={mode === 'translate' ? 'dolu-gizmo-active' : ''} onClick={handleTranslateClick}>
+              <Button variant="filled" color="dark.7" radius="sm" className={mode === 'translate' ? 'hype-gizmo-active' : ''} onClick={handleTranslateClick}>
                 <LuMove fontSize={'1.5rem'} />
               </Button>
             </Indicator>
@@ -114,7 +114,7 @@ export const ModeSelector = React.memo(({ onChangeSpace, onChangeMode, space, mo
 
           <Tooltip label='Rotate mode (Shortcut: R)'>
             <Indicator label={<LuMagnet fontSize={'0.8rem'} />} size={0} position="top-start" offset={10} disabled={rotateSnap === undefined || rotateSnap < 0.0176}>
-              <Button variant="filled" color="dark.7" radius="sm" className={mode === 'rotate' ? 'dolu-gizmo-active' : ''} onClick={handleRotateClick}>
+              <Button variant="filled" color="dark.7" radius="sm" className={mode === 'rotate' ? 'hype-gizmo-active' : ''} onClick={handleRotateClick}>
                 <LuRotate3D fontSize={'1.5rem'} />
               </Button>
             </Indicator>
@@ -123,7 +123,7 @@ export const ModeSelector = React.memo(({ onChangeSpace, onChangeMode, space, mo
 
         <Menu styles={{ dropdown: { backgroundColor: 'var(--mantine-color-dark-7)' } }} shadow="md" opened={snapMenuOpened} onChange={setSnapMenuOpened} withArrow>
           <Menu.Target>
-            <Button variant="filled" color="dark.7" radius="sm" className='dolu-gizmo-active'>
+            <Button variant="filled" color="dark.7" radius="sm" className='hype-gizmo-active'>
               <LuMagnet fontSize={'1.5rem'} />
             </Button>
           </Menu.Target>
@@ -174,13 +174,13 @@ export const ModeSelector = React.memo(({ onChangeSpace, onChangeMode, space, mo
         </Menu>
 
         <Tooltip zIndex={1} label={`Switch to ${layout === 'QWERTY' ? 'AZERTY' : 'QWERTY'} keyboard layout`}>
-          <Button variant="filled" color="dark.7" radius="sm" leftSection={<FaKeyboard fontSize={'1.5rem'} />} className='dolu-gizmo-active' onClick={handleLayoutSwitch}>
+          <Button variant="filled" color="dark.7" radius="sm" leftSection={<FaKeyboard fontSize={'1.5rem'} />} className='hype-gizmo-active' onClick={handleLayoutSwitch}>
             {layout}
           </Button>
         </Tooltip>
       </Box>
 
-      <Box className='dolu-gizmo-infos'>
+      <Box className='hype-gizmo-infos'>
         <Group justify="space-between">
           <Group>
             <Text>{`Model:`}</Text>

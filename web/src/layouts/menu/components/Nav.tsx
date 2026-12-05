@@ -15,7 +15,7 @@ const Nav: React.FC = () => {
   const { locale } = useLocales()
 
   return (
-    <Box className='dolu-menu-nav'>
+    <Box className='hype-menu-nav'>
       <Stack justify='center' gap={5}>
         <NavIcon color='blue.4' tooltip={locale.ui_home} Icon={AiFillHome} to='/' handleClick={() => fetchNui('hype_admin:tabSelected', 'home')} />
         <NavIcon color='blue.4' tooltip={locale.ui_world} Icon={BiWorld} to='/world' handleClick={() => fetchNui('hype_admin:tabSelected', 'world')} />

@@ -27,7 +27,7 @@ const NavIcon: React.FC<Props> = ({ tooltip, Icon, color, to, handleClick, toolT
         component={Link}
         to={to}
         color={color ? color : 'blue.4'}
-        className={`dolu-nav-icon${isActive ? '' : ' dolu-nav-icon-inactive'}`}
+        className={`hype-nav-icon${isActive ? '' : ' hype-nav-icon-inactive'}`}
         variant={isActive ? 'light' : 'transparent'}
       >
         <Icon fontSize={24} />

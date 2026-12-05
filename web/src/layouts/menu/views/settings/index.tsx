@@ -185,7 +185,7 @@ const Settings: React.FC = () => {
                   <Group gap={10} wrap='nowrap' style={{ flexShrink: 0 }}>
                     <UnstyledButton
                       onClick={() => (isCapturing ? stopCapture() : startCapture(kb.name))}
-                      className='dolu-keybind-button'
+                      className='hype-keybind-button'
                       data-capturing={isCapturing || undefined}
                       data-conflict={isConflicting || undefined}
                     >

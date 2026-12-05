@@ -61,7 +61,7 @@ code {
 }
 
 /* --- Menu layout (replaces Mantine v5 AppShell/Header/Navbar) --- */
-.dolu-menu-wrapper {
+.hype-menu-wrapper {
   position: absolute;
   top: 15px;
   left: 15px;
@@ -72,19 +72,19 @@ code {
   flex-direction: column;
 }
 
-.dolu-menu-header {
+.hype-menu-header {
   height: 50px;
   background-color: rgba(24, 24, 27, 0.95);
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
 }
 
-.dolu-menu-body {
+.hype-menu-body {
   display: flex;
   height: 775px;
 }
 
-.dolu-menu-nav {
+.hype-menu-nav {
   width: 66px;
   flex-shrink: 0;
   padding: var(--mantine-spacing-md) 0 var(--mantine-spacing-md) var(--mantine-spacing-md);
@@ -92,7 +92,7 @@ code {
   border-bottom-left-radius: 10px;
 }
 
-.dolu-menu-main {
+.hype-menu-main {
   flex: 1;
   min-width: 0;
   padding: var(--mantine-spacing-md);
@@ -105,12 +105,12 @@ code {
 }
 
 /* --- Hover helpers (replace v5 sx nested selectors) --- */
-.dolu-hover-row:hover {
+.hype-hover-row:hover {
   background-color: rgba(255, 255, 255, 0.06);
 }
 
 /* --- Selectable image grid (Peds / Vehicles / Weapons tabs) --- */
-.dolu-grid-card {
+.hype-grid-card {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -123,12 +123,12 @@ code {
   transition: border-color 150ms ease, background-color 150ms ease;
 }
 
-.dolu-grid-card:hover {
+.hype-grid-card:hover {
   border-color: rgba(255, 255, 255, 0.2);
   background-color: rgba(255, 255, 255, 0.04);
 }
 
-.dolu-grid-card[data-selected] {
+.hype-grid-card[data-selected] {
   border-color: var(--mantine-color-blue-4);
   background-color: rgba(77, 171, 247, 0.08);
 }
@@ -155,18 +155,18 @@ code {
   background-color: rgba(255, 255, 255, 0.04);
 }
 
-.dolu-nav-icon {
+.hype-nav-icon {
   width: 50px;
   height: 50px;
   transition: 300ms;
 }
 
-.dolu-nav-icon-inactive:hover {
+.hype-nav-icon-inactive:hover {
   background-color: var(--mantine-color-dark-6);
 }
 
 /* --- Keybind capture button (Settings tab) --- */
-.dolu-keybind-button {
+.hype-keybind-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -179,29 +179,29 @@ code {
   transition: border-color 150ms ease, background-color 150ms ease;
 }
 
-.dolu-keybind-button:hover {
+.hype-keybind-button:hover {
   border-color: rgba(77, 171, 247, 0.7);
   background-color: rgba(77, 171, 247, 0.08);
 }
 
-.dolu-keybind-button[data-capturing] {
+.hype-keybind-button[data-capturing] {
   border-color: var(--mantine-color-yellow-5);
   background-color: rgba(250, 176, 5, 0.1);
-  animation: dolu-keybind-pulse 1.2s ease-in-out infinite;
+  animation: hype-keybind-pulse 1.2s ease-in-out infinite;
 }
 
-.dolu-keybind-button[data-conflict] {
+.hype-keybind-button[data-conflict] {
   border-color: var(--mantine-color-yellow-6);
   background-color: rgba(250, 176, 5, 0.08);
 }
 
-@keyframes dolu-keybind-pulse {
+@keyframes hype-keybind-pulse {
   0%, 100% { border-color: rgba(250, 176, 5, 0.4); }
   50% { border-color: rgba(250, 176, 5, 1); }
 }
 
 /* --- Gizmo mode selector (replaces v5 createStyles) --- */
-.dolu-gizmo-selector {
+.hype-gizmo-selector {
   display: flex;
   position: absolute;
   color: var(--mantine-color-dark-1);
@@ -214,7 +214,7 @@ code {
   z-index: 3;
 }
 
-.dolu-gizmo-infos {
+.hype-gizmo-infos {
   display: flex;
   flex-direction: column;
   position: absolute;
@@ -230,7 +230,7 @@ code {
   border-radius: var(--mantine-radius-sm);
 }
 
-.dolu-gizmo-active {
+.hype-gizmo-active {
   color: var(--mantine-color-blue-4);
 }
 

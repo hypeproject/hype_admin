@@ -78,11 +78,11 @@ const Menu: React.FC = () => {
   return (
     <Transition duration={100} transition='slide-right' mounted={visible}>
       {(style) => (
-        <Box className='dolu-menu-wrapper' style={style}>
+        <Box className='hype-menu-wrapper' style={style}>
           <HeaderGroup data={version} />
-          <Box className='dolu-menu-body'>
+          <Box className='hype-menu-body'>
             <Nav />
-            <Box className='dolu-menu-main'>
+            <Box className='hype-menu-main'>
               <Routes>
                 <Route path='/' element={<Home />} />
                 <Route path='/world' element={<World />} />

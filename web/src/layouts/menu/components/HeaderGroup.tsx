@@ -29,7 +29,7 @@ const HeaderGroup: React.FC<{data: Version}> = ({ data }) => {
   }, [visible])
 
   return (
-    <Box className='dolu-menu-header'>
+    <Box className='hype-menu-header'>
       <Group h='100%' px={20} justify='space-between' align='center' wrap='nowrap'>
         <Group gap={8} align='baseline' wrap='nowrap'>
           <Title order={3} lh={1}>Dolu Tool</Title>

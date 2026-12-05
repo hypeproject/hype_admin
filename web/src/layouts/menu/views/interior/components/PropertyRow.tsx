@@ -91,7 +91,7 @@ export const CopyableValue = memo(({ value, copyLabel, copiedLabel, monospace = 
     >
       <UnstyledButton
         onClick={handleCopy}
-        className='dolu-hover-row'
+        className='hype-hover-row'
         style={{
           flex: 1,
           minWidth: 0,
