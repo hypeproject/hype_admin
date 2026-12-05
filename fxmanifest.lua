@@ -14,8 +14,6 @@ shared_scripts {
     'shared/init.lua'
 }
 
-server_script 'server/version.lua'
-
 client_scripts {
     'client/main.lua',
     'client/utils.lua',
@@ -35,7 +33,11 @@ client_scripts {
     'client/modules/world.lua',
 }
 
+-- shared/permissions.lua and server/configcheck.lua are reached with `require`
+-- and so are absent here. A file listed as a script and also required runs twice.
 server_scripts {
+    'server/version.lua',
+    'server/permission.lua',
     'server/main.lua'
 }
 
@@ -47,6 +49,7 @@ ui_page 'web/build/index.html'
 files {
     'config/shared.lua',
     'config/client.lua',
+    'shared/permissions.lua',
     'web/build/index.html',
     'web/build/**/*',
     'locales/*.json'

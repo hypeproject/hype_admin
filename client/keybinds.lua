@@ -118,6 +118,10 @@ local function isComboPressed(parsed)
     return true
 end
 
+-- shortcut: opening the menu costs two server round trips, this check and the
+-- session fetch in Menu.open, which both resolve the same grant. Collapse them
+-- when the menu gains its own open path, by letting Menu.open refuse on an
+-- empty session and dropping this call from openMenuAction.
 local function hasPermission()
     return lib.callback.await('hype_admin:isAllowed', 100, true)
 end

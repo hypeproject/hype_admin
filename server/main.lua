@@ -1,7 +1,5 @@
 Server = {}
 
-local config = require 'config.server'
-
 local function getFileData(path, file)
     return json.decode(LoadResourceFile(cache.resource, path .. '/' .. file))
 end
@@ -77,24 +75,14 @@ local function filterCustomLocations()
     return customLocations
 end
 
-local registeredAces = {}
-
-for _, rank in ipairs(config.ranks) do
-    for _, ace in ipairs(rank.aces) do
-        if not registeredAces[ace] then
-            registeredAces[ace] = true
-            lib.addAce(ace, 'hype_admin')
-        end
-    end
-end
-
 -- The gate is server-side and unconditional. A player with no matching rank
 -- gets nothing, so a fresh install is closed rather than open.
 lib.callback.register('hype_admin:isAllowed', function(source, notify)
-    local allowed = IsPlayerAceAllowed(source, 'hype_admin')
+    local playerId = source
+    local allowed = Perm.isStaff(playerId)
 
     if not allowed and notify then
-        lib.notify(source, {
+        lib.notify(playerId, {
             title = Shared.brand,
             description = 'You do not have permission to do this.',
             type = 'error'

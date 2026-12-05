@@ -9,6 +9,10 @@ Menu.onTabOpen = function(tab, handler)
 end
 
 Menu.open = function()
+    -- Fetched per open, so a rank change lands on the next open without a
+    -- resource restart.
+    local session = lib.callback.await('hype_admin:session:get', false)
+
     local coords = GetEntityCoords(cache.ped)
 
     SendNUIMessage({
@@ -16,7 +20,8 @@ Menu.open = function()
         data = {
             version = Client.version,
             lastLocation = Client.lastLocation,
-            position = ('%.4f, %.4f, %.4f'):format(coords.x, coords.y, coords.z)
+            position = ('%.4f, %.4f, %.4f'):format(coords.x, coords.y, coords.z),
+            session = session
         }
     })
 
