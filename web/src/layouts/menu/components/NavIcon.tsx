@@ -8,25 +8,29 @@ interface Props {
   to: string
   Icon: React.ComponentType<IconBaseProps>
   color?: string
-  hoverColor?: string
   handleClick?: () => void
   toolTipPosition?: FloatingPosition
 }
 
-const NavIcon: React.FC<Props> = ({ tooltip, Icon, color, to, handleClick, toolTipPosition }) => {
+const NavIcon: React.FC<Props> = ({
+  tooltip,
+  Icon,
+  to,
+  handleClick,
+  color = 'blue.4',
+  toolTipPosition = 'right',
+}) => {
   const location = useLocation()
   const isActive = location.pathname === to
 
   return (
-    <Tooltip label={tooltip} position={toolTipPosition ? toolTipPosition : 'right'}>
+    <Tooltip label={tooltip} position={toolTipPosition}>
       <ActionIcon
-        onClick={() => {
-          if (handleClick) return handleClick()
-        }}
+        onClick={handleClick}
         size='md'
         component={Link}
         to={to}
-        color={color ? color : 'blue.4'}
+        color={color}
         className={`hype-nav-icon${isActive ? '' : ' hype-nav-icon-inactive'}`}
         variant={isActive ? 'light' : 'transparent'}
       >

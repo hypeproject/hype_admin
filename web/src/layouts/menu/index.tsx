@@ -4,6 +4,7 @@ import { Route, Routes } from 'react-router-dom'
 import { useNuiEvent } from '../../hooks/useNuiEvent'
 import { menuVisibilityAtom } from '../../atoms/visibility'
 import { Version, versionAtom } from '../../atoms/version'
+import { sessionAtom, toAdminSession } from '../../atoms/session'
 import { interiorAtom, InteriorData, timecycleAtom, timecycleListAtom, type TimecycleOption } from '../../atoms/interior'
 import { lastLocationsAtom, Location } from '../../atoms/location'
 import { positionAtom } from '../../atoms/position'
@@ -33,6 +34,7 @@ const Menu: React.FC = () => {
   const setTimecycleList = useSetAtom(timecycleListAtom)
   const setLastLocation = useSetAtom(lastLocationsAtom)
   const setPosition = useSetAtom(positionAtom)
+  const setSession = useSetAtom(sessionAtom)
   const [keybinds, setKeybinds] = useAtom(keybindsAtom)
   const setWorldHour = useSetAtom(worldHourAtom)
   const setWorldMinute = useSetAtom(worldMinuteAtom)
@@ -41,10 +43,11 @@ const Menu: React.FC = () => {
   useExitListener(setVisible)
   useMenuKeybinds(visible, keybinds)
 
-  useNuiEvent('setMenuVisible', (data: {version: Version, lastLocation: Location, position: string}) => {
+  useNuiEvent('setMenuVisible', (data: {version: Version, lastLocation: Location, position: string, session?: unknown}) => {
     setVersion(data.version)
     setLastLocation(data.lastLocation)
     setPosition(data.position)
+    setSession(toAdminSession(data.session))
     setVisible(true)
     fetchNui<Keybind[]>('hype_admin:getKeybinds').then((list) => {
       if (Array.isArray(list)) setKeybinds(list)
