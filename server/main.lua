@@ -85,7 +85,7 @@ if Config.usePermission then
 
         if not allowed and notify then
             lib.notify(source, {
-                title = 'Dolu Tool',
+                title = Shared.brand,
                 description = 'You do not have permission to do this.',
                 type = 'error'
             })

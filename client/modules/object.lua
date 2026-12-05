@@ -112,7 +112,7 @@ RegisterNUICallback('hype_admin:selectEntity', function(_, cb)
                     print('Failed to get control of object, please try again')
 
                     return lib.notify({
-                        title = 'Dolu Tool',
+                        title = Shared.brand,
                         description = 'Failed to get control of object, please try again',
                         type = 'error',
                         position = 'top'
@@ -156,7 +156,7 @@ RegisterNUICallback('hype_admin:addEntity', function(modelName, cb)
 
     if not IsModelInCdimage(model) then
         lib.notify({
-            title = 'Dolu Tool',
+            title = Shared.brand,
             description = locale('entity_doesnt_exist'),
             type = 'error',
             position = 'top'
@@ -178,7 +178,7 @@ RegisterNUICallback('hype_admin:addEntity', function(modelName, cb)
 
     if not DoesEntityExist(obj) then
         return lib.notify({
-            title = 'Dolu Tool',
+            title = Shared.brand,
             description = locale('entity_cant_be_loaded'),
             type = 'error',
             position = 'top'
@@ -249,7 +249,7 @@ RegisterNUICallback('hype_admin:gizmoDragStart', function(data, cb)
 
         if not IsModelInCdimage(model) then
             lib.notify({
-                title = 'Dolu Tool',
+                title = Shared.brand,
                 description = locale('entity_doesnt_exist'),
                 type = 'error',
                 position = 'top'
@@ -269,7 +269,7 @@ RegisterNUICallback('hype_admin:gizmoDragStart', function(data, cb)
 
         if not DoesEntityExist(obj) then
             return lib.notify({
-                title = 'Dolu Tool',
+                title = Shared.brand,
                 description = locale('entity_cant_be_loaded'),
                 type = 'error',
                 position = 'top'
@@ -378,7 +378,7 @@ RegisterNUICallback('hype_admin:deleteEntity', function(entityId, cb)
     local entity = Client.spawnedEntities[entityId]
     if not entity then
         lib.notify({
-            title = 'Dolu Tool',
+            title = Shared.brand,
             description = locale('entity_doesnt_exist'),
             type = 'error',
             position = 'top'
@@ -400,7 +400,7 @@ RegisterNUICallback('hype_admin:deleteEntity', function(entityId, cb)
     updateNuiObjectList()
 
     lib.notify({
-        title = 'Dolu Tool',
+        title = Shared.brand,
         description = locale('entity_deleted'),
         type = 'success',
         position = 'top'
@@ -525,7 +525,7 @@ RegisterNUICallback('hype_admin:setGizmoEntity', function(entityId, cb)
 
     if not entity or not DoesEntityExist(entity.handle) then
         return lib.notify({
-            title = 'Dolu Tool',
+            title = Shared.brand,
             description = locale('entity_doesnt_exist'),
             type = 'error',
             position = 'top'
@@ -556,14 +556,14 @@ RegisterNUICallback('hype_admin:goToEntity', function(data, cb)
         Utils.teleportPlayer(coords, true)
 
         lib.notify({
-            title = 'Dolu Tool',
+            title = Shared.brand,
             description = locale('teleport_success'),
             type = 'success',
             position = 'top'
         })
     else
         lib.notify({
-            title = 'Dolu Tool',
+            title = Shared.brand,
             description = locale('entity_doesnt_exist'),
             type = 'error',
             position = 'top'
@@ -576,7 +576,7 @@ RegisterNUICallback('hype_admin:moveEntity', function(data, cb)
 
     if not data.handle or not DoesEntityExist(data.handle) then
         return lib.notify({
-            title = 'Dolu Tool',
+            title = Shared.brand,
             description = locale('entity_doesnt_exist'),
             type = 'error',
             position = 'top'
@@ -620,7 +620,7 @@ RegisterNUICallback('hype_admin:snapEntityToGround', function(data, cb)
 
     if not data.handle or not DoesEntityExist(data.handle) then
         return lib.notify({
-            title = 'Dolu Tool',
+            title = Shared.brand,
             description = locale('entity_doesnt_exist'),
             type = 'error',
             position = 'top'

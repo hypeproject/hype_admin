@@ -22,8 +22,8 @@ if not Shared.isUiLoaded then
     lib.notify({
         type = 'error',
         icon = 'fa-solid fa-ban',
-        title = 'Dolu Tool',
-        description = 'Unable to load UI. Build hype_admin or download the latest release',
+        title = Shared.brand,
+        description = 'Unable to load UI. Run pnpm build in the web folder.',
         duration = 20000
     })
 end

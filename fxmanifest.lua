@@ -5,9 +5,9 @@ game 'gta5'
 
 name 'hype_admin'
 version '4.8.0'
-description 'A tool for FiveM developpers'
-author 'Dolu'
-repository 'https://github.com/dolutattoo/hype_admin'
+description 'Admin menu for FiveM'
+author 'Hype'
+-- Forked from dolu_tool by Dolu, LGPL-3.0. See LICENSE.
 
 shared_scripts {
     '@ox_lib/init.lua',

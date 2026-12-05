@@ -68,7 +68,7 @@ RegisterNUICallback('hype_admin:upgradeVehicle', function(_, cb)
         ToggleVehicleMod(vehicle, 18, true) -- Turbo
 
         lib.notify({
-            title = 'Dolu Tool',
+            title = Shared.brand,
             description = locale('vehicle_upgraded'),
             type = 'success',
             position = 'top'

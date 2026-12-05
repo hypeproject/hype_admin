@@ -43,7 +43,7 @@ RegisterNUICallback('hype_admin:setMaxHealth', function(_, cb)
     SetEntityHealth(playerPed, GetEntityMaxHealth(playerPed))
 
     lib.notify({
-        title = 'Dolu Tool',
+        title = Shared.brand,
         description = locale('max_health_set'),
         type = 'success',
         position = 'top'

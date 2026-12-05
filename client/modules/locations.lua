@@ -79,7 +79,7 @@ RegisterNUICallback('hype_admin:createCustomLocation', function(locationName, cb
         end
 
         lib.notify({
-            title = 'Dolu Tool',
+            title = Shared.brand,
             description = locale('custom_location_created'),
             type = 'success',
             position = 'top'

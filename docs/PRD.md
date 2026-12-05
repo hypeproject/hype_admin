@@ -233,6 +233,15 @@ Aturan boundary-nya satu kalimat. File yang dideklarasi di `fxmanifest.lua` akan
 
 Baris terakhir itu inti keamanannya. Yang menjaga `config/server.lua` bukan nama variabelnya, tapi fakta bahwa file itu tidak pernah dikirim ke client. Server membaca file di folder resource-nya langsung, client hanya punya file yang dideklarasi manifest.
 
+Rahasia tidak masuk file config sama sekali. URL webhook, token, dan API key disimpan sebagai convar lewat `set` di cfg yang tidak masuk git, lalu dibaca `GetConvar` di server. Alasannya dua. Pertama, file config ada di folder resource, jadi satu kesalahan `files{}` membocorkannya, sedangkan convar tidak pernah ada di folder resource. Kedua, convar tidak tertimpa saat resource di-update. Nama convar-nya `hype_admin:webhook:<kategori>`.
+
+```cfg
+set hype_admin:webhook:moderation "https://discord.com/api/webhooks/..."
+set hype_admin:webhook:dev ""
+set hype_admin:webhook:report ""
+set hype_admin:webhook:watchdog ""
+```
+
 Isi tabel di atas diambil dari pembacaan nyata di repo, bukan perkiraan (measured, hasil grep seluruh `Config.<key>`):
 
 - `Config.language` dibaca `shared/init.lua:26`, berjalan di dua sisi, jadi shared.
@@ -470,7 +479,7 @@ CREATE TABLE IF NOT EXISTS hype_admin_notes (
 |---|---|---|
 | F4.1 | Audit log | Semua aksi admin masuk `hype_admin_logs`, termasuk aksi **dev tool** (spawn vehicle, spawn object, set weather/time, teleport) — ini yang paling sering disalahgunakan staff. |
 | F4.2 | Log viewer | Tab Logs: filter kategori/admin/target/rentang waktu, paginasi server-side 50 baris. Permission `log.view`, `log.viewAll` untuk melihat log admin lain. |
-| F4.3 | Discord webhook | URL per kategori (`logging.webhooks = { moderation, dev, report, watchdog }` di `config/server.lua`), file itu tidak pernah dikirim ke client sesuai 6.4. Embed konsisten: judul aksi, pelaku, target, detail, timestamp. |
+| F4.3 | Discord webhook | URL per kategori dibaca dari convar `hype_admin:webhook:<kategori>` di server, tidak pernah dari file resource, sesuai 6.4. Embed konsisten: judul aksi, pelaku, target, detail, timestamp. |
 | F4.4 | Queue & rate limit | Webhook dikirim lewat queue dengan batching, maks 5 request / 2s, retry maks 3x dengan backoff, lalu drop + warn. Webhook gagal **tidak boleh** memblokir aksi admin. |
 
 ### F5 — Watchdog (anti-cheat signal feed)
@@ -648,7 +657,7 @@ return {
     logging = {
         retentionDays = 30,
         logDevActions = true,
-        webhooks = { moderation = '', dev = '', report = '', watchdog = '' },
+        -- URL webhook tidak di sini, ada di convar hype_admin:webhook:<kategori>, lihat 6.4
     },
 
     watchdog = {

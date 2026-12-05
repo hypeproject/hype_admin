@@ -147,7 +147,7 @@ local function teleportMarkerAction()
 
     if marker == 0 then
         return lib.notify({
-            title = 'Dolu Tool',
+            title = Shared.brand,
             description = locale('no_marker'),
             type = 'error',
             position = 'top'
@@ -206,7 +206,7 @@ local function gobackAction()
 
     if not Client.lastCoords then
         return lib.notify({
-            title = 'Dolu Tool',
+            title = Shared.brand,
             description = locale('cannot_goback'),
             type = 'error',
             position = 'top'
@@ -216,7 +216,7 @@ local function gobackAction()
     Utils.teleportPlayer(Client.lastCoords, true)
 
     lib.notify({
-        title = 'Dolu Tool',
+        title = Shared.brand,
         description = locale('teleport_success'),
         type = 'success',
         position = 'top'

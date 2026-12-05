@@ -1,12 +1,14 @@
 Shared = {}
 
+Shared.brand = 'Hype Admin'
+
 if not GetResourceState('ox_lib'):find('start') then
     print('^1[hype_admin][error] ox_lib should be started before this resource^0', 2)
     if not lib or not cache then return end
 end
 
 if not LoadResourceFile(cache.resource, 'web/build/index.html') then
-    local err = '^4[hype_admin] ^1Unable to load UI. Build hype_admin or download the latest release:\n  -> ^3https://github.com/dolutattoo/hype_admin/releases/latest/download/hype_admin.zip^0'
+    local err = '^4[hype_admin] ^1Unable to load UI. Run pnpm build in the web folder.^0'
     Shared.isUiLoaded = false
     print(err)
 else
